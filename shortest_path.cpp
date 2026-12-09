@@ -66,3 +66,14 @@ void warshall_floyd(vector<vector<ll>>& dist) {
         }
     }
 }
+
+// 使用例:
+// vector<vector<edge>> g(n);
+// g[u].push_back({v, cost});
+// vector<ll> dist = dijkstra(n, g, 0);          // 始点 0 からの最短距離
+// vector<int> path = dijkstra_path(n, g, 0, t); // 0 -> t の最短経路（頂点列）
+//
+// vector<vector<ll>> mat(n, vector<ll>(n, INF));
+// rep(i, n) mat[i][i] = 0;
+// mat[u][v] = min(mat[u][v], cost);
+// warshall_floyd(mat);                          // 全点対最短距離に更新
