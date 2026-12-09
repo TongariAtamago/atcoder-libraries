@@ -48,3 +48,15 @@ struct rolling_hash {
         return add(mul(h1, power[len2]), h2);
     }
 };
+
+// 使用例:
+// rolling_hash rh(s);                              // 文字列 s のハッシュを構築
+// bool same = (rh.get(l1, r1) == rh.get(l2, r2)); // 半開区間 [l1, r1) と [l2, r2) の一致判定
+//
+// // 2つの別文字列 s, t を比較する場合は base を揃える！
+// rolling_hash rh_s(s);
+// rolling_hash rh_t(t, rh_s.base);
+// bool same_st = (rh_s.get(0, 3) == rh_t.get(1, 4));
+//
+// // ハッシュの連結: s[l1, r1) + s[l2, r2)
+// uint64_t h = rh.connect(rh.get(l1, r1), rh.get(l2, r2), r2 - l2);
