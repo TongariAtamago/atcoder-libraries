@@ -60,3 +60,11 @@ struct lca {
         return u;
     }
 };
+
+// 使用例:
+// vector<vector<int>> g(n);
+// g[u].push_back(v); g[v].push_back(u);
+// lca tree(n, g, 0);               // 頂点数 n, 隣接リスト g, 根 0 で構築
+// int p = tree.query(u, v);        // u と v の最小共通祖先
+// int d = tree.dist(u, v);         // u と v の距離（辺の重み1）
+// int anc = tree.kth_ancestor(u, k); // u から k 個親をたどった頂点（なければ -1）
