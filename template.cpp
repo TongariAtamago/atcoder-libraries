@@ -79,8 +79,8 @@ T pow(T x, long long n) {
     return ret;
 }
 
-constexpr int INF = 1e9;
-//constexpr ll INF = 2e18;
+// constexpr int INF = 1e9;
+constexpr ll INF = 4e18;
 
 static const long long int MOD = 998244353;
 // static const long long int MOD = 1000000007;
