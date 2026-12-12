@@ -77,6 +77,56 @@ std::istream& operator>>(std::istream& is, std::vector<std::vector<T>>& vec) {
     return is;
 }
 
+// vectorのスカラー四則演算
+
+// +=, -=, *=, /=, %= の定義（多次元vectorにも自動で再帰適用される）
+template<class T, class U>
+std::vector<T>& operator+=(std::vector<T>& vec, const U& val) {
+    for (auto& item : vec) item += val;
+    return vec;
+}
+
+template<class T, class U>
+std::vector<T>& operator-=(std::vector<T>& vec, const U& val) {
+    for (auto& item : vec) item -= val;
+    return vec;
+}
+
+template<class T, class U>
+std::vector<T>& operator*=(std::vector<T>& vec, const U& val) {
+    for (auto& item : vec) item *= val;
+    return vec;
+}
+
+template<class T, class U>
+std::vector<T>& operator/=(std::vector<T>& vec, const U& val) {
+    for (auto& item : vec) item /= val;
+    return vec;
+}
+
+template<class T, class U>
+std::vector<T>& operator%=(std::vector<T>& vec, const U& val) {
+    for (auto& item : vec) item %= val;
+    return vec;
+}
+
+// +, -, *, /, % の定義（コピーを作って複合代入演算子を呼ぶ）
+template<class T, class U>
+std::vector<T> operator+(std::vector<T> vec, const U& val) { return vec += val; }
+
+template<class T, class U>
+std::vector<T> operator-(std::vector<T> vec, const U& val) { return vec -= val; }
+
+template<class T, class U>
+std::vector<T> operator*(std::vector<T> vec, const U& val) { return vec *= val; }
+
+template<class T, class U>
+std::vector<T> operator/(std::vector<T> vec, const U& val) { return vec /= val; }
+
+template<class T, class U>
+std::vector<T> operator%(std::vector<T> vec, const U& val) { return vec %= val; }
+
+
 // ==================== 繰り返し2乗法 ====================
 
 //繰り返し二乗法
@@ -102,6 +152,8 @@ long long int mod_pow(long long int a, long long int n) {
 }
 
 // その他、必要なライブラリは参照を忘れないこと
+
+// ==================== メイン実装 ====================
 
 void solve(){
     
