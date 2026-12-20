@@ -76,53 +76,40 @@ std::istream& operator>>(std::istream& is, std::vector<std::vector<T>>& vec) {
     }
     return is;
 }
-
 // vectorのスカラー四則演算
-
-// +=, -=, *=, /=, %= の定義（多次元vectorにも自動で再帰適用される）
 template<class T, class U>
 std::vector<T>& operator+=(std::vector<T>& vec, const U& val) {
     for (auto& item : vec) item += val;
     return vec;
 }
-
 template<class T, class U>
 std::vector<T>& operator-=(std::vector<T>& vec, const U& val) {
     for (auto& item : vec) item -= val;
     return vec;
 }
-
 template<class T, class U>
 std::vector<T>& operator*=(std::vector<T>& vec, const U& val) {
     for (auto& item : vec) item *= val;
     return vec;
 }
-
 template<class T, class U>
 std::vector<T>& operator/=(std::vector<T>& vec, const U& val) {
     for (auto& item : vec) item /= val;
     return vec;
 }
-
 template<class T, class U>
 std::vector<T>& operator%=(std::vector<T>& vec, const U& val) {
     for (auto& item : vec) item %= val;
     return vec;
 }
-
-// +, -, *, /, % の定義（コピーを作って複合代入演算子を呼ぶ）
 template<class T, class U>
 std::vector<T> operator+(std::vector<T> vec, const U& val) { return vec += val; }
-
 template<class T, class U>
 std::vector<T> operator-(std::vector<T> vec, const U& val) { return vec -= val; }
-
 template<class T, class U>
 std::vector<T> operator*(std::vector<T> vec, const U& val) { return vec *= val; }
-
 template<class T, class U>
 std::vector<T> operator/(std::vector<T> vec, const U& val) { return vec /= val; }
-
 template<class T, class U>
 std::vector<T> operator%(std::vector<T> vec, const U& val) { return vec %= val; }
 
