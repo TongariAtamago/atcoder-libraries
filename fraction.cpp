@@ -1,3 +1,4 @@
+// ==================== fraction ====================
 #include <iostream>
 #include <numeric>
 
@@ -91,3 +92,13 @@ struct Fraction {
         return os << f.num << "/" << f.den;
     }
 };
+
+// 使用例:
+// Fraction<> a(2, 4), b(1, 3);              // a は自動的に約分され 1/2 になる
+// auto c = a + b;                           // 5/6
+// bool ok = (a > b);                        // true (__int128 により大きな値でも誤差なく比較)
+// double val = static_cast<double>(a);      // 0.5 (明示的な小数変換)
+//
+// // 直線の傾きなどを誤差なしで map / set のキーにする例:
+// map<Fraction<>, int> slope_cnt;
+// slope_cnt[Fraction<>(dy, dx)]++;          // 負の分母 (-3/-6 -> 1/2) も自動正規化される
